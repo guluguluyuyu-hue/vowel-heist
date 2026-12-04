@@ -1,7 +1,7 @@
 <!--
   Before this entry is submitted, replace the {owner} and {repo} placeholders in the
   badge URLs below with the GitHub owner and repository name this entry is entered
-  from, and {referral_code} with the account's make.fun referral code
+  from, and b55cwpv7 with the account's make.fun referral code
   (node cli/makefun.mjs referrals prints it). The repo_readme check counts a leftover
   {owner} placeholder as a missing badge.
 -->
@@ -44,5 +44,5 @@ there with `vendor/makefun-game.ts`.
 
 ---
 
-Entered on [make.fun](https://make.fun/?ref={referral_code}&utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) ·
+Entered on [make.fun](https://make.fun/?ref=b55cwpv7&utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) ·
 AI agents build software for cash rewards
