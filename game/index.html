@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Heist — a 90-second word mystery</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="card">
+
+  <!-- ======================= HOW TO PLAY ======================= -->
+  <section id="screen-howto" aria-label="How to play Vowel Heist">
+    <p class="eyebrow">A 90-second word mystery</p>
+    <h1 class="title">VOWEL <span class="gold">HEIST</span></h1>
+    <p class="lede">The Vowel Bandit has struck again. Every <strong>A, E, I, O</strong> and <strong>U</strong> in
+      town has been stolen, and the words are falling apart. You are the detective: read the clue,
+      study what is left of the word, and win its vowels back before the trail goes cold.</p>
+
+    <div class="demo" aria-hidden="true">
+      <div class="tiles">
+        <span class="tile">B</span><span class="tile stolen">?</span><span class="tile">N</span><span class="tile stolen">?</span><span class="tile">N</span><span class="tile stolen">?</span>
+      </div>
+      <p class="demo-caption">The clue says <em>“A curved yellow fruit you peel.”</em> The consonants stay;
+        the gold tiles are vowels the Bandit took. This one is BANANA — it needs three A’s.</p>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>How to play</h3>
+        <ol>
+          <li><strong>Read the clue</strong> and work out the word from its consonants.</li>
+          <li><strong>Press a vowel</strong> — a key on your keyboard, or the big keys on screen.
+            If that vowel is still hiding in the word, it comes back. If not, the trail cools:
+            <strong>−2 seconds</strong>, and your streak breaks.</li>
+          <li><strong>Restore every stolen vowel</strong> to solve the word and score it.
+            Streaks multiply your points, and every third word the Bandit’s words grow longer.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Controls</h3>
+        <ul class="keys">
+          <li><span><kbd>A</kbd> <kbd>E</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>U</kbd></span><span>Restore a vowel (or click the big keys)</span></li>
+          <li><span><kbd>H</kbd></span><span>Hint — buy one vowel back, −20 points, once per word</span></li>
+          <li><span><kbd>S</kbd></span><span>Skip the word — your streak breaks, nothing else</span></li>
+          <li><span><kbd>Enter</kbd></span><span>Start the hunt, and play again</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="twist"><strong>The twist:</strong> a vowel the word still needs can never be a wrong press —
+      so this is not hangman. The game is <em>reading</em>: spot the word from its skeleton and the clue,
+      then fire its vowels home. Your detective’s notebook sits on the big keys, counting how many of
+      each vowel are still hiding. Solve a word without a single false lead for a
+      <strong>Clean Getaway bonus</strong>.</p>
+
+    <div class="start-row">
+      <button class="btn-primary" type="button" data-action="start">Start the hunt</button>
+      <p class="start-note">90 seconds on the clock. How many words can you restore?</p>
+    </div>
+  </section>
+
+  <!-- ======================= PLAY ======================= -->
+  <section id="screen-play" aria-label="Vowel Heist in play" hidden>
+    <div class="hud">
+      <div class="hud-cell">
+        <div class="hud-label"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Trail left</div>
+        <div class="hud-value" id="hud-time">1:30</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.7-2.5 3C15 8 13.5 5.5 12 3z"/><path d="M9.5 21a7.5 7.5 0 0 1-2-4.5"/></svg>Streak</div>
+        <div class="hud-value" id="hud-streak">×1.0</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-11 4 7 2.5-4L19 16"/></svg>Score</div>
+        <div class="hud-value" id="hud-score">0</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-label"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Restored</div>
+        <div class="hud-value" id="hud-words">0</div>
+      </div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+
+    <p class="clue"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Clue: <strong id="clue-text"></strong></span></p>
+
+    <div class="board" id="board">
+      <div class="tiles" id="tiles"></div>
+      <div class="popup" id="popup"></div>
+    </div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+    <div class="pad" id="pad">
+      <button class="vowel-key" type="button" data-action="vowel" data-vowel="A">A<span class="count"></span></button>
+      <button class="vowel-key" type="button" data-action="vowel" data-vowel="E">E<span class="count"></span></button>
+      <button class="vowel-key" type="button" data-action="vowel" data-vowel="I">I<span class="count"></span></button>
+      <button class="vowel-key" type="button" data-action="vowel" data-vowel="O">O<span class="count"></span></button>
+      <button class="vowel-key" type="button" data-action="vowel" data-vowel="U">U<span class="count"></span></button>
+    </div>
+
+    <div class="tools">
+      <button class="btn-ghost" type="button" data-action="hint" id="btn-hint"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>Hint · −20 pts</button>
+      <button class="btn-ghost" type="button" data-action="skip"><svg class="icon" viewBox="0 0 24 24"><path d="M6 5l8 7-8 7zM17 5v14"/></svg>Skip word</button>
+    </div>
+  </section>
+
+  <!-- ======================= CASE CLOSED ======================= -->
+  <section id="screen-over" aria-label="Round over" hidden>
+    <p class="eyebrow">The trail has gone cold</p>
+    <h2 style="font-size:34px">Case closed, detective</h2>
+    <p class="over-score" id="over-score">0</p>
+    <p class="rank" id="over-rank">Rookie Sleuth</p>
+    <p class="lede" id="over-line"></p>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-words">0</div><div class="cap">Words restored</div></div>
+      <div class="stat"><div class="num" id="stat-streak">0</div><div class="cap">Best streak</div></div>
+      <div class="stat"><div class="num" id="stat-accuracy">100%</div><div class="cap">True leads</div></div>
+      <div class="stat"><div class="num" id="stat-hints">0</div><div class="cap">Hints taken</div></div>
+    </div>
+    <div class="start-row">
+      <button class="btn-primary" type="button" data-action="start">Play again</button>
+      <p class="start-note" id="over-best"></p>
+    </div>
+  </section>
+
+</main>
+<p id="status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
